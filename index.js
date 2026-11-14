@@ -2,6 +2,7 @@ let express = require("express");
 let path = require("path");
 let app = express();
 let mongoose = require("mongoose");
+const Listing = require("./models/listing.js");
 app.set("views",path.join(__dirname,"views"));
 app.set("view engine","ejs")
 app.use(express.static(path.join(__dirname,"public")));
@@ -24,6 +25,22 @@ async function main() {
 
 app.get("/", (req, res) => {
   res.send("Hi, I am root");
+});
+
+app.get("/testListing",async (req,res)=>{
+    let sampleListing = new Listing({
+        title:"Apna Makan",
+        description:"Hey this is a house for you",
+        price:1200,
+        location:"Pune",
+        country:"India"
+
+
+    });
+
+    await sampleListing.save();
+    console.log("Sample saved");
+    res.send("Done");
 });
 
 app.listen(8080, () => {
