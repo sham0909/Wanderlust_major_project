@@ -3,11 +3,13 @@ let path = require("path");
 let app = express();
 let mongoose = require("mongoose");
 const Listing = require("./models/listing.js");
-app.set("views",path.join(__dirname,"views"));
-app.set("view engine","ejs")
-app.use(express.static(path.join(__dirname,"public")));
-app.use(express.urlencoded({extended:true}));
+const methodOverride = require("method-override");
 
+app.set("views", path.join(__dirname, "views"));
+app.set("view engine", "ejs");
+app.use(express.static(path.join(__dirname, "public")));
+app.use(express.urlencoded({ extended: true }));
+app.use(methodOverride("_method"));
 
 const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
 
@@ -34,8 +36,6 @@ app.get("/", (req, res) => {
         price:1200,
         location:"Pune",
         country:"India"
-
-
     });
 
     await sampleListing.save();
@@ -48,27 +48,41 @@ app.listen(8080, () => {
   console.log("server is listening to port 8080");
 });
 
-//index route
-app.get("/listings",async (req,res)=>{
-    const allListings = await Listing.find({});
-    res.render("index.ejs",{allListings});
-})
+// index route
+app.get("/listings", async (req, res) => {
+  const allListings = await Listing.find({});
+  res.render("index.ejs", { allListings });
+});
 
-//newroute
-app.get("/listings/new",(req,res)=>{
+// new route
+app.get("/listings/new", (req, res) => {
   res.render("new.ejs");
-})
+});
 
-//show route
-app.get("/listings/:id",async (req,res)=>{
-    let {id} = req.params;
-    let ind = await Listing.findById(id);
-    res.render("show.ejs",{ind});
-})
+// show route
+app.get("/listings/:id", async (req, res) => {
+  let { id } = req.params;
+  let ind = await Listing.findById(id);
+  res.render("show.ejs", { ind });
+});
 
-//create route
-app.post("/listings",async(req,res)=>{
+// create route
+app.post("/listings", async (req, res) => {
   const newListing = new Listing(req.body.listing);
   await newListing.save();
+  res.redirect("/listings");
+});
+
+// edit route
+app.get("/listings/:id/edit", async (req, res) => {
+  let { id } = req.params;
+  let ind = await Listing.findById(id);
+  res.render("edit.ejs", { ind });
+});
+
+//update route
+app.put("/listings/:id",async(req,res)=>{
+  let {id} = req.params;
+  await Listing.findByIdAndUpdate(id,{...req.body.listing});
   res.redirect("/listings");
 })
