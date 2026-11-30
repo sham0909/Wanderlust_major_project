@@ -54,9 +54,21 @@ app.get("/listings",async (req,res)=>{
     res.render("index.ejs",{allListings});
 })
 
+//newroute
+app.get("/listings/new",(req,res)=>{
+  res.render("new.ejs");
+})
+
 //show route
 app.get("/listings/:id",async (req,res)=>{
     let {id} = req.params;
     let ind = await Listing.findById(id);
     res.render("show.ejs",{ind});
+})
+
+//create route
+app.post("/listings",async(req,res)=>{
+  const newListing = new Listing(req.body.listing);
+  await newListing.save();
+  res.redirect("/listings");
 })
