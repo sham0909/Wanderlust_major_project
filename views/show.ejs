@@ -1,24 +1,37 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-     <ul>
-        <li>Title:<%=ind.title%></li>
-        <li>Description:<%=ind.description%></li>
-        <li>Image:<%=ind.image%></li>
-        <li>Price:₹<%=ind.price.toLocaleString("en-IN")%></li>
-        <li>Location:<%=ind.location%></li>
-        <li>Country:<%=ind.country%></li>
-     </ul>
-     <br>
-     <a href="/listings/<%= ind._id %>/edit">Edit this listing</a>
-     <br>
-     <form method="POST" action="/listings/<%=ind._id%>?_method=DELETE">
-        <button>Delete this listing</button>
-     </form>
-</body>
-</html>
+<% layout("layouts/boilerplate") %>
+
+<% const imgSrc = (listing.image && listing.image.url) ? listing.image.url : (listing.image || ""); %>
+
+<div class="row mt-3">
+  <div class="col-8 offset-2">
+    <h3><%= listing.title %></h3>
+
+    <% if (imgSrc) { %>
+      <div class="mb-3">
+        <img
+          src="<%= imgSrc %>"
+          alt="<%= listing.title %>"
+          class="card-img-top"
+          style="max-height: 24rem;"
+        />
+      </div>
+    <% } %>
+
+    <ul>
+      <li><strong>Description:</strong> <%= listing.description %></li>
+      <li>
+        <strong>Price:</strong>
+        &#8377;<%= listing.price != null ? listing.price.toLocaleString("en-IN") : "N/A" %>
+      </li>
+      <li><strong>Location:</strong> <%= listing.location %></li>
+      <li><strong>Country:</strong> <%= listing.country %></li>
+    </ul>
+
+    <div class="d-flex gap-3 mt-3">
+      <a href="/listings/<%= listing._id %>/edit" class="btn btn-dark edit-btn">Edit this listing</a>
+      <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
+        <button class="btn btn-dark">Delete this listing</button>
+      </form>
+    </div>
+  </div>
+</div>

@@ -39,12 +39,12 @@
 
 .f-info {
     text-align: center;
-    height: 8rem;
+    min-height: 8rem;
     background-color: #ebebeb;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    align-items: space-evenly;
+    align-content: space-evenly;
 }
 
 /* Cards */
@@ -55,6 +55,7 @@
 
 .card-img-top {
     border-radius: 1rem !important;
+    height: 20rem;
     width: 100% !important;
     object-fit: cover !important;
 }
@@ -79,4 +80,11 @@
 .card-img-overlay:hover {
     opacity: 0.2;
     background-color: white;
+}
+
+/* New & Edit Buttons */
+.add-btn,
+.edit-btn {
+    background-color: #fe424d !important;
+    border: none !important;
 }
